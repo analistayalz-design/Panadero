@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harina El Panadero - Medición Correcta</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fdf8f3;
+            color: #333;
+            margin: 0;
+        }
+        header {
+            background: linear-gradient(90deg, #b33127, #d1422b);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        header img.logo {
+            max-height: 90px;
+            display: block;
+            margin: 0 auto 10px;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            padding: 2rem;
+            max-width: 900px;
+            margin: auto;
+        }
+        h1 {
+            color: white;
+            text-align: center; }
+         h2 {
+            color: #b33127;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #d1422b;
+            color: white;
+            padding: 12px;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:nth-child(even) {
+            background: #f9e6df;
+        }
+        footer {
+            background: #b33127;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .form-conversion {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            max-width: 300px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .form-conversion input {
+            padding: 8px;
+            width: 100px;
+            text-align: center;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .form-conversion button {
+            padding: 8px 15px;
+            background: #b33127;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .form-conversion button:hover {
+            background: #91231b;
+        }
+        .resultado {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #b33127;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://lirp.cdn-website.com/182810bb/dms3rep/multi/opt/harina-el-panadero-1-1920w.png" alt="Logo El Panadero" class="logo">
+    <h1>Harina El Panadero</h1>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#porque">¿Por qué medir bien?</a>
+        <a href="#tabla">Equivalencias</a>
+        <a href="#conversion">Conversión</a>
+    </nav>
+</header>
+
+<div class="container" id="inicio">
+    <h2>Bienvenido</h2>
+    <p style="text-align:center;">En muchos lugares de Centroamérica, muchas recetas aún se preparan al tanteo. Con Harina El Panadero, te enseñamos a medir con precisión para que cada preparación te quede en su punto perfecto de horneado.</p>
+</div>
+
+<div class="container" id="porque">
+    <h2>¿Por qué medir bien la harina?</h2>
+    <p style="text-align:center;">¿Por qué es importante medir bien la harina?  
+Medir la harina con precisión es clave para que tus recetas salgan perfectas. Si usás de más, el pan puede quedar duro; si usás de menos, la masa se vuelve débil y difícil de manejar. Con la cantidad justa, tus baguettes, panes franceses, panes de agua, panes de caja, panes de yema, masas brioche, entre otros, tendrán siempre la textura, el sabor y la consistencia ideales.</p>
+</div>
+
+<div class="container" id="tabla">
+    <h2>Equivalencias de Peso y Volumen – Harina El Panadero</h2>
+    <table>
+        <tr>
+            <th>Medida</th>
+            <th>Peso aproximado</th>
+            </tr>
+            <tr><td style="text-align: center;">1/4 taza</td><td style="text-align: center;">30 g (1,06 oz)</td></tr>
+            <tr><td style="text-align: center;"></td>1/3 taza</td><td style="text-align: center;">40 g (1,45 oz)</td></tr>
+            <tr><td style="text-align: center;">1/2 taza</td><td style="text-align: center;">60 g (2,13 oz)</td></tr>
+            <tr><td style="text-align: center;">1 taza</td><td style="text-align: center;">120 g (4,25 oz)</td></tr>
+            <tr><td style="text-align: center;">2 tazas</td><td style="text-align: center;">240 g (8,5 oz)</td></tr>
+            <tr><td style="text-align: center;">3 tazas</td><td style="text-align: center;">360 g (12,75 oz)</td></tr>
+            <tr><td style="text-align: center;">5 tazas</td><td style="text-align: center;">600 g (21,16 oz)</td></tr>
+    </table>
+</div>
+
+<div class="container" id="conversion">
+    <h2>Calculadora de Conversión</h2>
+    <div class="form-conversion">
+        <label for="tazas">Cantidad en tazas:</label><br>
+        <input type="number" id="tazas" step="0.01">
+        <button onclick="convertir()">Convertir</button>
+        <div class="resultado" id="resultado"></div>
+    </div>
+</div>
+
+<script>
+function convertir() {
+    let tazas = parseFloat(document.getElementById('tazas').value);
+    if (isNaN(tazas) || tazas <= 0) {
+        document.getElementById('resultado').innerText = "Ingrese un valor válido";
+        return;
+    }
+    let gramos = tazas * 120; // 1 taza = 120 g
+    let libras = gramos / 453.6;
+    document.getElementById('resultado').innerText = tazas + " taza(s) = " + gramos.toFixed(2) + " g = " + libras.toFixed(2) + " lb";
+}
+</script>
+
+<footer>
+    <p>&copy; 2025 Molino Harinero Sula - Harina El Panadero</p>
+</footer>
+
+</body>
+</html>
+
+
